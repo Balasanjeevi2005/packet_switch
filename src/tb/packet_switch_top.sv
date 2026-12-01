@@ -9,7 +9,7 @@ import switch_pkg::*;
 module top();
   
   bit clk = 0;
-  switch_if vif(clk,rst);
+  switch_if vif(clk);
   
   initial begin
     forever #20 clk = ~clk; //25mhz
