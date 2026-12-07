@@ -2,8 +2,8 @@ class switch_scoreboard extends uvm_scoreboard;
   
   `uvm_component_utils(switch_scoreboard)
   
-  uvm_analysis_fifo#(switch_transactions)inp_mon_fifo;
-  uvm_analysis_fifo#(switch_transactions)out_mon_fifo;
+  uvm_tlm_analysis_fifo#(switch_transactions)inp_mon_fifo;
+  uvm_tlm_analysis_fifo#(switch_transactions)out_mon_fifo;
 
   switch_transactions in_tr;
   switch_transactions out_tr;
