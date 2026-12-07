@@ -32,28 +32,28 @@ class switch_scoreboard extends uvm_scoreboard;
   task default_out();
     for(int i = 0;i<4;i++)begin
       //sop
-      if(out_tr.out_sop[i])
+      if(out_tr.out_sop[i]==1'b0)
         `uvm_info("SOP",$sformatf("Matched with expected SOP[%0d]",i),UVM_MEDIUM);
       else begin
         `uvm_error("SOP",$sformatf("Mismatch with expected SOP[%0d]",i));
         `uvm_info("SOP_value",$sformatf("actual SOP[%0d] = %0d,expected SOP[%0d] = 0",i,out_tr.out_sop[i],i),UVM_MEDIUM);
       end
       //eop
-      if(out_tr.out_eop[i])
+      if(out_tr.out_eop[i]==1'b0)
         `uvm_info("EOP",$sformatf("Matched with expected EOP[%0d]",i),UVM_MEDIUM);
       else begin
         `uvm_error("EOP",$sformatf("Mismatch with expected EOP[%0d]",i));
         `uvm_info("EOP_value",$sformatf("actual EOP[%0d] = %0d,expected EOP[%0d] = 0",i,out_tr.out_eop[i],i),UVM_MEDIUM);
       end
       //valid
-      if(out_tr.out_valid[i])
+      if(out_tr.out_valid[i]==1'b0)
         `uvm_info("VALID",$sformatf("Matched with expected VALID[%0d]",i),UVM_MEDIUM);
       else begin
         `uvm_error("VALID",$sformatf("Mismatch with expected VALID[%0d]",i));
         `uvm_info("VALID_value",$sformatf("actual VALID[%0d] = %0d,expected VALID[%0d] = 0",i,out_tr.out_valid[i],i),UVM_MEDIUM);
       end
       //data
-      if(out_tr.out_data[i])
+      if(out_tr.out_data[i]==8'h00)
         `uvm_info("DATA",$sformatf("Matched with expected DATA[%0d]",i),UVM_MEDIUM);
       else begin
         `uvm_error("DATA",$sformatf("Mismatch with expected DATA[%0d]",i));
@@ -67,28 +67,28 @@ class switch_scoreboard extends uvm_scoreboard;
     for(int i = 0;i<4;i++)begin
       if(i!=in_tr.dest)begin
         //sop
-        if(out_tr.out_sop[i])
+        if(out_tr.out_sop[i]==1'b0)
           `uvm_info("SOP",$sformatf("Matched with expected SOP[%0d]",i),UVM_MEDIUM);
         else begin
           `uvm_error("SOP",$sformatf("Mismatch with expected SOP[%0d]",i));
           `uvm_info("SOP_value",$sformatf("actual SOP[%0d] = %0d,expected SOP[%0d] = 0",i,out_tr.out_sop[i],i),UVM_MEDIUM);
         end
         //eop
-        if(out_tr.out_eop[i])
+        if(out_tr.out_eop[i]==1'b0)
           `uvm_info("EOP",$sformatf("Matched with expected EOP[%0d]",i),UVM_MEDIUM);
         else begin
           `uvm_error("EOP",$sformatf("Mismatch with expected EOP[%0d]",i));
           `uvm_info("EOP_value",$sformatf("actual EOP[%0d] = %0d,expected EOP[%0d] = 0",i,out_tr.out_eop[i],i),UVM_MEDIUM);
         end
         //valid
-        if(out_tr.out_valid[i])
+        if(out_tr.out_valid[i]==1'b0)
           `uvm_info("VALID",$sformatf("Matched with expected VALID[%0d]",i),UVM_MEDIUM);
         else begin
           `uvm_error("VALID",$sformatf("Mismatch with expected VALID[%0d]",i));
           `uvm_info("VALID_value",$sformatf("actual VALID[%0d] = %0d,expected VALID[%0d] = 0",i,out_tr.out_valid[i],i),UVM_MEDIUM);
         end
         //data
-        if(out_tr.out_data[i])
+        if(out_tr.out_data[i]==8'h00)
           `uvm_info("DATA",$sformatf("Matched with expected DATA[%0d]",i),UVM_MEDIUM);
         else begin
           `uvm_error("DATA",$sformatf("Mismatch with expected DATA[%0d]",i));
